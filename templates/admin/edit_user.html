@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Sửa User - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container admin-page">
+    <div class="admin-header">
+        <h1>Sửa User</h1>
+        <a class="btn-admin btn-secondary" href="{{ url_for('admin_users') }}">Quay lại danh sách</a>
+    </div>
+    <form class="admin-form" action="{{ url_for('admin_edit_user', user_id=user.id) }}" method="post">
+        <label>Username</label>
+        <input class="form-control" name="username" value="{{ user.username }}" required>
+        <label>Password</label>
+        <input class="form-control" name="password" type="password" value="{{ user.password }}" required>
+        <label>Email</label>
+        <input class="form-control" name="email" type="email" value="{{ user.email }}">
+        <button class="btn-cart" type="submit">Cập nhật</button>
+    </form>
+</div>
+{% endblock %}

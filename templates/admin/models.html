@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Quản lý Models - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container admin-page">
+    <div class="admin-header">
+        <div>
+            <h1>Quản lý Models</h1>
+            <p class="admin-subtitle">Danh sách model hiện có trong kho</p>
+        </div>
+        <a class="btn-admin btn-primary" href="{{ url_for('admin_add_model') }}">Thêm model mới</a>
+    </div>
+    <div class="admin-list">
+        {% for product in products %}
+        <div class="admin-card">
+            <div class="admin-card-image">
+                <img class="admin-thumb" src="{{ url_for('static', filename='images/' ~ product.image) }}"
+                    alt="{{ product.name }}">
+            </div>
+            <div class="admin-card-info">
+                <div class="admin-card-row">
+                    <span class="admin-card-id">#{{ product.id }}</span>
+                    <span class="admin-badge">{{ product.type }}</span>
+                </div>
+                <h2 class="admin-card-title">{{ product.name }}</h2>
+                <div class="admin-card-meta">
+                    <span class="admin-card-price">{{ '{:,.0f}'.format(product.price) }} ₫</span>
+                    <span class="table-badge{% if not product.is_sale %} no{% endif %}">{{ 'Có' if product.is_sale else
+                        'Không' }}</span>
+                </div>
+            </div>
+            <div class="admin-card-actions">
+                <a class="btn-action btn-edit" href="{{ url_for('admin_edit_model', product_id=product.id) }}">Sửa</a>
+                <form action="{{ url_for('admin_delete_model', product_id=product.id) }}" method="post"
+                    class="inline-form">
+                    <button class="btn-action btn-delete" type="submit">Xóa</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

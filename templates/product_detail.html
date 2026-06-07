@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container product-detail-container">
+    <div class="breadcrumb">
+        <a href="{{ url_for('index') }}">Trang chủ</a> &gt;
+        <a href="{{ url_for('products') }}">Sản phẩm</a> &gt;
+        <span>{{ product.name }}</span>
+    </div>
+
+    <div class="product-content">
+        <div class="product-images">
+            <img class="main-image" src="{{ url_for('static', filename='images/' ~ product.image) }}"
+                alt="{{ product.name }}">
+        </div>
+        <div class="product-info">
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description }}</p>
+            <div class="price-block">
+                <div class="current-price">{{ '{:,.0f}'.format(product.price) }} ₫</div>
+                {% if product.old_price %}
+                <div class="old-price">{{ '{:,.0f}'.format(product.old_price) }} ₫</div>
+                {% if discount %}
+                <div class="discount">Giảm {{ discount }}%</div>
+                {% endif %}
+                {% endif %}
+            </div>
+            <div class="product-meta">
+                <div>Loại: <strong>{{ product.type }}</strong></div>
+                <div>Danh mục: <strong>{{ product.category }}</strong></div>
+            </div>
+            <a class="btn-cart" href="{{ url_for('add_to_cart', product_id=product.id) }}">Thêm vào giỏ hàng</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

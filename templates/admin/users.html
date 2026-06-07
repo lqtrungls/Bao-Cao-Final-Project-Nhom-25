@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Quản lý User - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container admin-page">
+    <div class="admin-header">
+        <h1>Quản lý User</h1>
+        <a class="btn-admin btn-primary" href="{{ url_for('admin_add_user') }}">Thêm User</a>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td class="action-buttons">
+                    <a class="btn-action btn-edit" href="{{ url_for('admin_edit_user', user_id=user.id) }}">Sửa</a>
+                    <form action="{{ url_for('admin_delete_user', user_id=user.id) }}" method="post"
+                        class="inline-form">
+                        <button class="btn-action btn-delete" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

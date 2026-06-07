@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Giỏ hàng - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container">
+    <h1>Giỏ hàng của bạn</h1>
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ '{:,.0f}'.format(item.product.price) }} ₫</td>
+                <td>
+                    <form class="inline-form" action="{{ url_for('cart') }}" method="post">
+                        <input type="hidden" name="action" value="update">
+                        <input type="hidden" name="cart_id" value="{{ item.id }}">
+                        <input class="quantity-input" type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                        <button class="btn-cart" type="submit">Cập nhật</button>
+                    </form>
+                </td>
+                <td>{{ '{:,.0f}'.format(item.product.price * item.quantity) }} ₫</td>
+                <td>
+                    <form action="{{ url_for('cart') }}" method="post">
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="cart_id" value="{{ item.id }}">
+                        <button class="btn-delete" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <div>Tổng số lượng: <strong>{{ total_items }}</strong></div>
+        <div>Tổng tiền: <strong>{{ '{:,.0f}'.format(total) }} ₫</strong></div>
+    </div>
+
+    <form action="{{ url_for('cart') }}" method="post">
+        <input type="hidden" name="action" value="clear">
+        <button class="btn-delete" type="submit">Xóa tất cả</button>
+    </form>
+    {% else %}
+    <div class="empty-cart">Giỏ hàng trống. <a href="{{ url_for('products') }}">Xem sản phẩm</a> ngay.</div>
+    {% endif %}
+</div>
+{% endblock %}

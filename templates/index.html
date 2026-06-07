@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Trang chủ - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container">
+    <section class="banner">
+        <img class="img_content" src="{{ url_for('static', filename='images/Banner.jpg') }}" alt="Banner Gundam">
+        <div class="banner_next">
+            <div class="banner_next1">Gundam Store HUMG</div>
+            <div class="banner_next2">Mô hình chính hãng chất lượng cao</div>
+        </div>
+    </section>
+
+    <section class="product">
+        <div class="product_content1">
+            <h2>Sản phẩm nổi bật</h2>
+        </div>
+        <div class="list_product">
+            {% for product in featured %}
+            <div class="item">
+                <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+                <div class="caption">
+                    <h6>{{ product.name }}</h6>
+                    <p>{{ product.category }}</p>
+                    <a class="btn-cart" href="{{ url_for('product_detail', product_id=product.id) }}">Chi tiết</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="product">
+        <div class="product_content1">
+            <h2>Sản phẩm đang giảm giá</h2>
+        </div>
+        <div class="list_product">
+            {% for product in sale %}
+            <div class="item">
+                <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+                <div class="caption">
+                    <h6>{{ product.name }}</h6>
+                    <p>{{ product.category }}</p>
+                    <a class="btn-cart" href="{{ url_for('product_detail', product_id=product.id) }}">Chi tiết</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="product">
+        <div class="product_content1">
+            <h2>Danh mục</h2>
+        </div>
+        <div class="list_product">
+            {% for cat in categories %}
+            <div class="item">
+                <div class="caption">
+                    <h6>{{ cat }}</h6>
+                    <a class="btn-cart" href="{{ url_for('products', type=cat) }}">Xem {{ cat }}</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

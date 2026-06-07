@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h1>{{ page_title }}</h1>
+        <div class="filter-list">
+            <a class="filter-pill {% if not selected_type %}active{% endif %}" href="{{ url_for('products') }}">Tất
+                cả</a>
+            <a class="filter-pill {% if selected_type == 'SALE' %}active{% endif %}"
+                href="{{ url_for('products', type='SALE') }}">Giảm giá</a>
+            {% for type in types %}
+            <a class="filter-pill {% if selected_type == type %}active{% endif %}"
+                href="{{ url_for('products', type=type) }}">{{ type }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="list_product">
+        {% for product in products %}
+        <div class="item">
+            <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+            <div class="caption">
+                <h6>{{ product.name }}</h6>
+                <p>{{ product.category }}</p>
+                <div class="price">
+                    <strong>{{ '{:,.0f}'.format(product.price) }} ₫</strong>
+                    {% if product.is_sale and product.old_price %}
+                    <span class="old-price">{{ '{:,.0f}'.format(product.old_price) }} ₫</span>
+                    {% endif %}
+                </div>
+                <div class="card-actions">
+                    <a class="btn-cart" href="{{ url_for('product_detail', product_id=product.id) }}">Chi tiết</a>
+                    <a class="btn-cart" href="{{ url_for('add_to_cart', product_id=product.id) }}">Thêm vào giỏ</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if pagination.pages > 1 %}
+    <div class="pagination">
+        {% if pagination.has_prev %}
+        <a class="btn-cart" href="{{ url_for('products', type=selected_type, page=pagination.prev_num) }}">« Trang
+            trước</a>
+        {% endif %}
+        <span>Trang {{ pagination.page }} / {{ pagination.pages }}</span>
+        {% if pagination.has_next %}
+        <a class="btn-cart" href="{{ url_for('products', type=selected_type, page=pagination.next_num) }}">Trang sau
+            »</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

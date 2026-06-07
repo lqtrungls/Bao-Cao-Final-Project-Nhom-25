@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Thêm User - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container admin-page">
+    <div class="admin-header">
+        <h1>Thêm User Mới</h1>
+        <a class="btn-admin btn-secondary" href="{{ url_for('admin_users') }}">Quay lại danh sách</a>
+    </div>
+    <form class="admin-form" action="{{ url_for('admin_add_user') }}" method="post">
+        <label>Username</label>
+        <input class="form-control" name="username" required>
+        <label>Password</label>
+        <input class="form-control" name="password" type="password" required>
+        <label>Email</label>
+        <input class="form-control" name="email" type="email">
+        <button class="btn-cart" type="submit">Lưu</button>
+    </form>
+</div>
+{% endblock %}

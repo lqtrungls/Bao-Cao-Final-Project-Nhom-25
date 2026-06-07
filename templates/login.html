@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Đăng nhập - Gundam Store{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h1>Đăng Nhập</h1>
+        <form action="{{ url_for('login') }}" method="post">
+            <label for="username">Tên đăng nhập</label>
+            <input class="form-control" type="text" name="username" id="username" required>
+
+            <label for="password">Mật khẩu</label>
+            <input class="form-control" type="password" name="password" id="password" required>
+
+            <button class="btn-cart" type="submit">Đăng nhập</button>
+        </form>
+        <div class="form-footer">
+            <p>Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký</a></p>
+            <p><a href="{{ url_for('forgot_password') }}">Quên mật khẩu</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

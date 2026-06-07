@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Sửa Model - Gundam Store{% endblock %}
+{% block content %}
+<div class="page-container admin-page">
+    <div class="admin-header">
+        <h1>Sửa Model</h1>
+        <a class="btn-admin btn-secondary" href="{{ url_for('admin_models') }}">Quay lại danh sách</a>
+    </div>
+    <form class="admin-form" action="{{ url_for('admin_edit_model', product_id=product.id) }}" method="post"
+        enctype="multipart/form-data">
+        <label>Tên sản phẩm</label>
+        <input class="form-control" name="name" value="{{ product.name }}" required>
+
+        <label>Giá</label>
+        <input class="form-control" name="price" type="number" step="0.01" value="{{ product.price }}" required>
+
+        <label>Giá cũ (nếu có)</label>
+        <input class="form-control" name="old_price" type="number" step="0.01" value="{{ product.old_price or '' }}">
+
+        <label>Danh mục</label>
+        <input class="form-control" name="category" value="{{ product.category }}">
+
+        <label>Loại</label>
+        <input class="form-control" name="type" value="{{ product.type }}">
+
+        <label>Mô tả</label>
+        <textarea class="form-control" name="description" rows="5">{{ product.description }}</textarea>
+
+        <label>Ảnh hiện tại</label>
+        <img class="admin-thumb" src="{{ url_for('static', filename='images/' ~ product.image) }}"
+            alt="{{ product.name }}">
+
+        <label>Đổi ảnh</label>
+        <input class="form-control" name="image" type="file" accept="image/*">
+
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="is_featured" {% if product.is_featured %}checked{% endif %}> Nổi
+                bật</label>
+            <label><input type="checkbox" name="is_sale" {% if product.is_sale %}checked{% endif %}> Đang sale</label>
+        </div>
+
+        <button class="btn-cart" type="submit">Cập nhật</button>
+    </form>
+</div>
+{% endblock %}
